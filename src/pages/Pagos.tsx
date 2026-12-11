@@ -211,7 +211,6 @@ export default function Pagos() {
       const { data, error } = await supabase
         .from('dirigentes')
         .select('id, nombre, apellido, tipo, activo')
-        .eq('activo', true)
         .order('apellido', { ascending: true })
 
       if (error) throw error
@@ -990,8 +989,10 @@ if (filterRama === 'Dirigentes y otros') {
                     >
                       <option value="">Seleccionar dirigente</option>
                       {dirigentes.map(d => (
-                        <option key={d.id} value={d.id}>{d.apellido}, {d.nombre}</option>
-                      ))}
+  <option key={d.id} value={d.id}>
+    {d.apellido}, {d.nombre}{!d.activo ? ' (inactivo)' : ''}
+  </option>
+))}
                     </select>
                   </div>
                 ) : (
