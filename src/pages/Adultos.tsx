@@ -118,7 +118,7 @@ export default function Adultos() {
   // Filtros y orden
   const [busqueda, setBusqueda] = useState('')
   const [filtroTipo, setFiltroTipo] = useState<'todos' | 'dirigente' | 'adulto'>('todos')
-  const [filtroActivo, setFiltroActivo] = useState<'todos' | 'activos' | 'inactivos'>('activos')
+  const [filtroActivo, setFiltroActivo] = useState<'todos' | 'activos' | 'inactivos'>('todos')
   const [filtroCuenta, setFiltroCuenta] = useState<'todos' | 'con_cuenta' | 'sin_cuenta' | 'sin_ficha'>('todos')
   const [orden, setOrden] = useState<OrdenTipo>('acceso_desc')
 
@@ -373,6 +373,13 @@ export default function Adultos() {
     }
 
     const todos = [...dirigentesFilt, ...usuariosFilt]
+// Los inactivos van al fondo
+todos.sort((a, b) => {
+  const actA = a.tipo === 'dirigente' ? a.data.activo : a.data.activo
+  const actB = b.tipo === 'dirigente' ? b.data.activo : b.data.activo
+  if (actA === actB) return 0
+  return actA ? -1 : 1
+})
 
     // Orden
     todos.sort((a, b) => {
