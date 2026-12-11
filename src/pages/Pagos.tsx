@@ -173,7 +173,7 @@ export default function Pagos() {
       cargarPagos(true)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filterRama, filterBeneficiario, anioActivo, dirigentes])
+  }, [filterRama, filterBeneficiario, anioActivo])
 
   const loadBeneficiarios = async () => {
     try {
@@ -252,9 +252,11 @@ export default function Pagos() {
         .order('id', { ascending: false })
         .range(desde, hasta)
 
-      if (filterRama !== 'Todas' && filterRama !== 'Dirigentes y otros') {
-        query = query.eq('rama', filterRama)
-      }
+if (filterRama === 'Dirigentes y otros') {
+  query = query.eq('rama', 'Dirigentes y otros')
+} else if (filterRama !== 'Todas') {
+  query = query.eq('rama', filterRama)
+}
 
       if (filterBeneficiario) {
         query = query.eq('beneficiario_id', filterBeneficiario)
@@ -269,11 +271,6 @@ export default function Pagos() {
 
       let pagosFiltrados = pagosData || []
       
-      if (filterRama === 'Dirigentes y otros') {
-        pagosFiltrados = pagosFiltrados.filter((p: any) => p.rama === 'Dirigentes y otros')
-      } else if (filterRama !== 'Todas') {
-        pagosFiltrados = pagosFiltrados.filter((p: any) => p.rama !== 'Dirigentes y otros')
-      }
       
       if (!esSuperAdmin) {
         pagosFiltrados = pagosFiltrados.filter((pago: any) => {
